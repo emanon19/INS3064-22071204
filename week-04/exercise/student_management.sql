@@ -1,0 +1,23 @@
+CREATE TABLE if not exists students (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	
+    student_id VARCHAR(20) UNIQUE NOT NULL,
+    
+	name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20),
+    class VARCHAR(20),
+    gpa DECIMAL(3,2),
+    
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE if not exists classes (
+	id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	
+	name VARCHAR(255) NOT NULL,
+	department VARCHAR (255) NOT NULL
+);
+
+DROP TABLE students;
+DROP table classes;
